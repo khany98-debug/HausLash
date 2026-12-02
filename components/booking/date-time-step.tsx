@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Service, TimeSlot, formatDuration } from '@/lib/types'
 import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
@@ -39,6 +39,7 @@ export function DateTimeStep({
   const [chosenTime, setChosenTime] = useState(selectedTime)
   const [upcomingAvailability, setUpcomingAvailability] = useState<UpcomingAvailability[]>([])
   const [upcomingLoading, setUpcomingLoading] = useState(true)
+  const timeToPreserveDuringLookup = useRef(selectedTime || null)
 
   const today = startOfDay(new Date())
   const maxDate = addDays(today, 60)
@@ -68,14 +69,27 @@ export function DateTimeStep({
     if (!date) return
 
     setLoading(true)
-    setChosenTime('')
+    const preservedTime = timeToPreserveDuringLookup.current
+    timeToPreserveDuringLookup.current = null
+
+    if (!preservedTime) setChosenTime('')
 
     const dateStr = format(date, 'yyyy-MM-dd')
 
     fetch(`/api/availability?date=${dateStr}&serviceId=${service.id}`)
       .then((r) => r.json())
       .then((data) => {
-        setSlots(data.slots || [])
+        const nextSlots = data.slots || []
+        setSlots(nextSlots)
+
+        if (
+          preservedTime &&
+          !nextSlots.some((slot: TimeSlot) =>
+            slot.available && slot.start.slice(0, 5) === preservedTime
+          )
+        ) {
+          setChosenTime('')
+        }
       })
       .catch(() => setSlots([]))
       .finally(() => setLoading(false))
@@ -84,8 +98,15 @@ export function DateTimeStep({
   const availableSlots = slots.filter((s) => s.available)
 
   function chooseUpcomingSlot(nextDate: string, time: string) {
+    timeToPreserveDuringLookup.current = time
     setDate(toCalendarDate(nextDate))
     setChosenTime(time)
+  }
+
+  function chooseCalendarDate(nextDate: Date | undefined) {
+    timeToPreserveDuringLookup.current = null
+    setChosenTime('')
+    setDate(nextDate)
   }
 
   return (
@@ -196,7 +217,7 @@ export function DateTimeStep({
           <Calendar
             mode="single"
             selected={date}
-            onSelect={setDate}
+            onSelect={chooseCalendarDate}
 
             /* FIXED: Sundays no longer disabled */
             disabled={(d) =>
