@@ -9,7 +9,7 @@ export const PATCH_TEST_REFUNDABLE_DEPOSIT_PENCE = 500
 export const MOBILE_OUTCALL_DESCRIPTION =
   'The Hauslash Korean lash lift brought to you. Includes professional setup, consultation, premium product use, tinting, and aftercare guidance in the comfort of your own home. After booking, please message Hauslash on Instagram with your location and treatment address.'
 
-function isKoreanLashLiftService(service: Pick<Service, 'name' | 'slug'>) {
+export function isKoreanLashLiftService(service: Pick<Service, 'name' | 'slug'>) {
   const value = `${service.name} ${service.slug}`.toLowerCase()
   return value.includes('korean') && value.includes('lash') && value.includes('lift')
 }
