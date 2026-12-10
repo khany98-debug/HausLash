@@ -16,12 +16,13 @@ export function getBookingDiscount(code: string, service: Service) {
 
   const discountPence = Math.round(price * 0.2)
   const finalPricePence = price - discountPence
+  if (finalPricePence < deposit) return null
 
   return {
     code: configuredCode,
     discountPence,
     finalPricePence,
-    depositPence: Math.min(finalPricePence, deposit - Math.round(deposit * 0.2)),
+    depositPence: deposit,
   }
 }
 
