@@ -1,14 +1,16 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import { BookingData } from './booking-wizard'
 import { Service, formatPence, formatDuration } from '@/lib/types'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { ChevronLeft, Loader2, Calendar, Clock, User, Mail, Phone } from 'lucide-react'
 import { format } from 'date-fns'
 import { toast } from 'sonner'
 import { getAppointmentLocationDetails } from '@/lib/appointment-location'
-import { isPatchTestService } from '@/lib/service-display'
+import { isKoreanLashLiftService, isPatchTestService } from '@/lib/service-display'
+import type { getBookingDiscount } from '@/lib/booking-discount'
 
 export function ReviewStep({
   data,
@@ -20,16 +22,48 @@ export function ReviewStep({
   onBack: () => void
 }) {
   const [submitting, setSubmitting] = useState(false)
+  const [code, setCode] = useState('')
+  const [discount, setDiscount] = useState<ReturnType<typeof getBookingDiscount>>(null)
+  const [codeError, setCodeError] = useState('')
+  const [checkingCode, setCheckingCode] = useState(false)
 
   const formattedDate = format(new Date(data.date), 'EEEE d MMMM yyyy')
   const isFreeBooking = service.deposit_pence <= 0
   const isPatchTest = isPatchTestService(service)
-  const depositPence = service.deposit_pence
+  const canApplyCode = !isFreeBooking && isKoreanLashLiftService(service) && (service.price_pence ?? 0) > 0
+  const depositPence = discount?.depositPence ?? service.deposit_pence
+  const totalPence = discount?.finalPricePence ?? service.price_pence
   const remainingPence =
-    service.price_pence && service.price_pence > depositPence
-      ? service.price_pence - depositPence
+    totalPence && totalPence > depositPence
+      ? totalPence - depositPence
       : null
   const locationDetails = getAppointmentLocationDetails(service.name)
+
+  async function applyCode(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!code.trim() || checkingCode || submitting) return
+
+    setCheckingCode(true)
+    setCodeError('')
+    try {
+      const response = await fetch('/api/bookings/discount', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ serviceId: service.id, promotionCode: code }),
+      })
+      const result = await response.json()
+      if (!response.ok) {
+        setCodeError(result.error || 'Could not check the code. Please try again.')
+        return
+      }
+      setDiscount(result)
+      setCode('')
+    } catch {
+      setCodeError('Could not check the code. Please try again.')
+    } finally {
+      setCheckingCode(false)
+    }
+  }
 
   async function handleConfirm() {
     setSubmitting(true)
@@ -45,6 +79,7 @@ export function ReviewStep({
           email: data.email.trim().toLowerCase(),
           phone: data.phone.trim(),
           notes: data.notes.trim() || null,
+          promotionCode: discount?.code,
         }),
       })
 
@@ -125,6 +160,53 @@ export function ReviewStep({
         )}
 
         <div className="mt-6 border-t border-border/60 pt-4">
+          {canApplyCode && (
+            <div className="mb-4 border-b border-border/60 pb-4">
+              {discount ? (
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
+                  <p role="status">Discount applied. You save {formatPence(discount.discountPence)}.</p>
+                  <Button
+                    type="button"
+                    variant="link"
+                    size="sm"
+                    className="px-0"
+                    onClick={() => setDiscount(null)}
+                    disabled={submitting}
+                  >
+                    Remove code
+                  </Button>
+                </div>
+              ) : (
+                <details>
+                  <summary className="w-fit cursor-pointer rounded-sm py-2 text-sm text-muted-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
+                    Have a discount code?
+                  </summary>
+                  <form onSubmit={applyCode} className="mt-2 flex max-w-sm gap-2">
+                    <Input
+                      value={code}
+                      onChange={(event) => {
+                        setCode(event.target.value)
+                        setCodeError('')
+                      }}
+                      aria-label="Discount code"
+                      aria-describedby={codeError ? 'booking-code-error' : undefined}
+                      aria-invalid={Boolean(codeError)}
+                      autoComplete="off"
+                      autoCapitalize="characters"
+                      spellCheck={false}
+                      maxLength={64}
+                      placeholder="Discount code"
+                      disabled={submitting || checkingCode}
+                    />
+                    <Button type="submit" variant="outline" disabled={!code.trim() || submitting || checkingCode}>
+                      {checkingCode ? 'Checking…' : 'Apply'}
+                    </Button>
+                  </form>
+                  {codeError && <p id="booking-code-error" role="alert" className="mt-2 text-sm text-destructive">{codeError}</p>}
+                </details>
+              )}
+            </div>
+          )}
           <div className="flex items-center justify-between">
             <span className="text-sm text-muted-foreground">
               {isFreeBooking
@@ -155,7 +237,7 @@ export function ReviewStep({
 
       <Button
         onClick={handleConfirm}
-        disabled={submitting}
+        disabled={submitting || checkingCode}
         size="lg"
         className="rounded-full focus-visible:ring-2 focus-visible:ring-primary"
       >
