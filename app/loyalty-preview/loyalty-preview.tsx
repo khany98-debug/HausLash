@@ -64,6 +64,15 @@ function subscribeToLoadedPage() {
 
 function getJoinUrl() {
   const url = new URL(window.location.href)
+  const shareToken = url.searchParams.get('_vercel_share')
+    ?? new URLSearchParams(url.hash.slice(1)).get('preview-share')
+
+  url.search = ''
+  // Vercel removes the share query after setting its browser cookie.
+  // Keep the same invitation in the QR so a second phone can open the preview.
+  if (shareToken && url.hostname.endsWith('.vercel.app')) {
+    url.searchParams.set('_vercel_share', shareToken)
+  }
   url.hash = 'join'
   return url.toString()
 }
