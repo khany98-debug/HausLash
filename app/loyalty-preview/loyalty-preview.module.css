@@ -1,0 +1,361 @@
+.page {
+  --paper: #f4ede4;
+  --ivory: #fff8ee;
+  --espresso: #30221f;
+  --muted: #6e5549;
+  --line: #ddcdbd;
+  --champagne: #e9c69d;
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--espresso);
+}
+
+.page :is(button, a):focus-visible {
+  outline: 2px solid #a96642;
+  outline-offset: 4px;
+}
+
+.shell {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1.1rem, 4vw, 3.5rem);
+}
+
+.header, .footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.header {
+  min-height: 76px;
+  border-bottom: 1px solid var(--line);
+}
+
+.previewTag {
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: .4rem .75rem;
+  color: var(--muted);
+  font-size: .75rem;
+}
+
+.intro {
+  padding-block: clamp(1.8rem, 4vw, 3.5rem) clamp(1.4rem, 3vw, 2.3rem);
+}
+
+.intro h1, .panel h2, .passTitle h2 {
+  font-family: var(--font-playfair), Georgia, serif;
+  letter-spacing: -.055em;
+}
+
+.intro h1 {
+  font-size: clamp(2.85rem, 7.6vw, 6.4rem);
+  line-height: 1;
+}
+
+.intro p {
+  margin-top: .85rem;
+  color: var(--muted);
+  font-size: clamp(.95rem, 2vw, 1.15rem);
+}
+
+.layout {
+  display: grid;
+  gap: clamp(1rem, 3vw, 2.25rem);
+  align-items: start;
+}
+
+.display {
+  border: 1px solid var(--line);
+  background: #eaddce;
+  padding: clamp(.8rem, 2.4vw, 1.65rem);
+}
+
+.displayHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .9rem;
+  color: var(--muted);
+  font-size: .75rem;
+}
+
+.platforms, .views {
+  display: flex;
+  gap: .2rem;
+}
+
+.platforms button, .views button {
+  min-height: 44px;
+  cursor: pointer;
+  padding-inline: .6rem;
+  font-size: .75rem;
+  font-weight: 600;
+  transition: color .15s, background-color .15s;
+}
+
+.platforms button {
+  border-radius: 99px;
+}
+
+.platforms button[aria-pressed="true"] {
+  background: var(--ivory);
+  color: var(--espresso);
+}
+
+.pass {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #735346;
+  border-radius: 1.35rem;
+  background: #352622;
+  box-shadow: 0 16px 26px -16px #523021a0;
+  color: var(--ivory);
+}
+
+.passArtwork {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #352622 12%, #352622f5 40%, #35262240 100%),
+    linear-gradient(0deg, #352622 2%, #35262200 57%),
+    url('/images/work/hauslash-soft-brown-detail.jpg') 100% 43% / 67% auto no-repeat;
+}
+
+.pass.google .passArtwork {
+  background:
+    linear-gradient(90deg, #352622 12%, #352622de 54%, #35262228 100%),
+    linear-gradient(0deg, #352622 3%, #35262210 69%),
+    url('/images/work/hauslash-amber-eye-closeup.jpg') right center / 64% auto no-repeat;
+}
+
+.pass[data-reward="true"] {
+  border-color: var(--champagne);
+  box-shadow: 0 0 0 3px #ad794f42, 0 16px 26px -16px #523021a0;
+}
+
+.passContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: clamp(230px, 38vw, 365px);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.passTitle {
+  margin-top: auto;
+  padding-top: clamp(1.8rem, 5vw, 4.5rem);
+}
+
+.passTitle h2 {
+  font-size: clamp(1.9rem, 4.6vw, 3.5rem);
+  line-height: 1.05;
+}
+
+.passTitle p {
+  margin-top: .55rem;
+  font-size: clamp(.72rem, 1.5vw, .9rem);
+  color: #ffe8d3;
+}
+
+.stamps {
+  display: flex;
+  gap: clamp(.32rem, 1.2vw, .65rem);
+  margin-top: 1.25rem;
+}
+
+.stamp {
+  display: grid;
+  width: clamp(30px, 5vw, 48px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #dcb69799;
+  border-radius: 50%;
+  color: #f2d3b191;
+  transition: color .2s, background-color .2s;
+}
+
+.stamp[data-earned="true"] {
+  border-color: var(--champagne);
+  background: var(--champagne);
+  color: var(--espresso);
+}
+
+.stamp > span {
+  width: 46%;
+  height: 27%;
+  border-bottom: 1.5px solid currentColor;
+  border-radius: 0 0 65% 60%;
+  position: relative;
+  transform: rotate(-17deg);
+}
+
+.stamp > span::before,
+.stamp > span::after {
+  position: absolute;
+  bottom: -2px;
+  width: 1px;
+  height: 5px;
+  background: currentColor;
+  content: '';
+  transform-origin: top;
+}
+
+.stamp > span::before {
+  left: 25%;
+  transform: rotate(23deg);
+}
+
+.stamp > span::after {
+  left: 60%;
+  transform: rotate(-16deg);
+}
+
+.passFoot {
+  margin-top: .8rem;
+  font-size: .75rem;
+  color: #ffe8d3;
+}
+
+.passFoot strong {
+  color: white;
+}
+
+.workbench {
+  border: 1px solid var(--line);
+  background: var(--ivory);
+}
+
+.views {
+  padding-inline: .4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.views button {
+  flex: 1;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+}
+
+.views button[aria-pressed="true"] {
+  border-color: #9b6349;
+  color: var(--espresso);
+}
+
+.panel {
+  min-height: 270px;
+  padding: clamp(1rem, 2.8vw, 1.8rem);
+  scroll-margin-top: 1rem;
+}
+
+.panel h2 {
+  font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+  line-height: 1.13;
+}
+
+.panel > p:not(.status) {
+  margin-top: .65rem;
+  max-width: 38ch;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.65;
+}
+
+.action {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 1rem;
+  padding: .6rem 1rem;
+  background: var(--espresso);
+  color: var(--ivory);
+  cursor: pointer;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.action:hover {
+  background: #503427;
+}
+
+.panel > p.note {
+  margin-top: .9rem;
+  font-size: .75rem;
+}
+
+.visitLog, .counterActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+}
+
+.visitLog {
+  margin-top: 1rem;
+  border-block: 1px solid var(--line);
+  padding-block: .8rem;
+  font-size: .85rem;
+}
+
+.counter {
+  display: grid;
+  width: fit-content;
+  min-width: 205px;
+  margin: .9rem auto 0;
+  justify-items: center;
+  gap: .4rem;
+  padding: .85rem;
+  border: 1px solid var(--line);
+  background: white;
+  font-size: .7rem;
+}
+
+.counterActions {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: .3rem;
+}
+
+.counterActions :is(button, a), .footer button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: .75rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.status {
+  min-height: 1rem;
+  margin-top: .55rem;
+  font-size: .75rem;
+  font-weight: 600;
+  color: #68402e;
+}
+
+.footer {
+  margin-top: clamp(1.25rem, 4vw, 2.75rem);
+  padding-block: .55rem 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .75rem;
+}
+
+@media (min-width: 850px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    transition: none !important;
+  }
+}
