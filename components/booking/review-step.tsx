@@ -14,10 +14,12 @@ import type { getBookingDiscount } from '@/lib/booking-discount'
 
 export function ReviewStep({
   data,
+  discountEnabled,
   service,
   onBack,
 }: {
   data: BookingData
+  discountEnabled: boolean
   service: Service
   onBack: () => void
 }) {
@@ -30,7 +32,8 @@ export function ReviewStep({
   const formattedDate = format(new Date(data.date), 'EEEE d MMMM yyyy')
   const isFreeBooking = service.deposit_pence <= 0
   const isPatchTest = isPatchTestService(service)
-  const canApplyCode = !isFreeBooking && isKoreanLashLiftService(service) && (service.price_pence ?? 0) > 0
+  const canApplyCode =
+    discountEnabled && !isFreeBooking && isKoreanLashLiftService(service) && (service.price_pence ?? 0) > 0
   const depositPence = discount?.depositPence ?? service.deposit_pence
   const totalPence = discount?.finalPricePence ?? service.price_pence
   const remainingPence =

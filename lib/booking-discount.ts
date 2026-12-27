@@ -3,8 +3,16 @@ import 'server-only'
 import { isKoreanLashLiftService } from '@/lib/service-display'
 import type { Service } from '@/lib/types'
 
+function configuredMemberCode() {
+  return process.env.BOOKING_MEMBER_DISCOUNT_CODE?.trim().toUpperCase()
+}
+
+export function isBookingDiscountEnabled() {
+  return Boolean(configuredMemberCode())
+}
+
 export function getBookingDiscount(code: string, service: Service) {
-  const configuredCode = process.env.BOOKING_MEMBER_DISCOUNT_CODE?.trim().toUpperCase()
+  const configuredCode = configuredMemberCode()
   if (!configuredCode || code.trim().toUpperCase() !== configuredCode) {
     return null
   }

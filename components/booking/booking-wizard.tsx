@@ -22,9 +22,11 @@ const STEPS = ['Service', 'Date & Time', 'Your Details', 'Review & Pay']
 
 export function BookingWizard({
   services,
+  discountEnabled,
   preselectedSlug,
 }: {
   services: Service[]
+  discountEnabled: boolean
   preselectedSlug?: string
 }) {
   const preselected = preselectedSlug
@@ -89,6 +91,7 @@ export function BookingWizard({
       {step === 3 && selectedService && (
         <ReviewStep
           data={data}
+          discountEnabled={discountEnabled}
           service={selectedService}
           onBack={() => setStep(2)}
         />

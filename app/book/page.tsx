@@ -1,4 +1,5 @@
 import { getDb } from "@/lib/db";
+import { isBookingDiscountEnabled } from "@/lib/booking-discount";
 import {
   FALLBACK_SERVICES,
   isMissingDatabaseConfig,
@@ -60,6 +61,7 @@ export default async function BookPage({
           <div className="border border-[#cfc3b7] bg-[#fffdfa] p-5 shadow-[0_20px_60px_-45px_rgba(45,38,31,.35)] sm:p-8 lg:p-10">
             <BookingWizard
               services={services}
+              discountEnabled={isBookingDiscountEnabled()}
               preselectedSlug={params.service}
             />
           </div>
