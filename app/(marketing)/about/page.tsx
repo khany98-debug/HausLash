@@ -5,6 +5,7 @@ import { ArrowUpRight, Eye, Heart, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About the studio",
   description:
     "Discover the considered Hauslash approach to Korean lash lifts in Stoke-on-Trent.",

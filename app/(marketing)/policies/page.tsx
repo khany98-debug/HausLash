@@ -1,6 +1,7 @@
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/policies" },
   title: 'Policies',
   description: 'Hauslash cancellation policy, aftercare instructions, and patch test information.',
 }

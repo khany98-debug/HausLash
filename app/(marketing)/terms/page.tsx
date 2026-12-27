@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: 'Terms & Booking Conditions',
   description: 'Hauslash booking terms, deposit policy, cancellations, patch tests, and mobile outcall conditions.',
 }

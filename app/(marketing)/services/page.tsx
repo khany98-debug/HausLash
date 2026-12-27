@@ -11,7 +11,8 @@ import { Service, formatDuration, formatPence } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Treatments & prices",
+  alternates: { canonical: "/services" },
+  title: "Korean Lash Lift Treatments & Prices in Stoke-on-Trent",
   description:
     "Explore Hauslash Korean lash lift, mobile treatment and patch-test options in Stoke-on-Trent.",
 };
@@ -45,8 +46,7 @@ export default async function ServicesPage() {
             The lift is <em>personal.</em>
           </h1>
           <p className="mt-7 max-w-xl text-base leading-8 text-[#61574f]">
-            Choose the experience that fits you. Every treatment is considered,
-            every result your own.
+            Choose a Korean lash lift in Stoke-on-Trent, a mobile appointment or a first-time patch test. Every treatment is considered, every result your own.
           </p>
         </div>
       </section>
@@ -67,8 +67,7 @@ export default async function ServicesPage() {
               Patch test
             </p>
             <p className="mt-2 leading-6">
-              Available before treatment for peace of mind, especially for
-              first-time clients.
+              Required at least 24 hours before your first Hauslash lash lift.
             </p>
           </div>
           <div className="border-t border-[#ad9d8d] p-5">

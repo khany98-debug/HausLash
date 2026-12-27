@@ -10,6 +10,7 @@ import { FALLBACK_SERVICES, isMissingDatabaseConfig } from '@/lib/service-fallba
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/reviews" },
   title: 'Client Reviews',
   description:
     'Read verified Hauslash client reviews or share your experience after a Korean lash lift treatment.',

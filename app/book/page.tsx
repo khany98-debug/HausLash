@@ -11,6 +11,7 @@ import { SiteHeader } from "@/components/site-header";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
+  alternates: { canonical: "/book" },
   title: "Book an Appointment",
   description:
     "Choose your treatment, pick a date and time, and secure your booking online.",

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
 import { Toaster } from 'sonner'
 import './globals.css'
+import { PublicAnalytics } from '@/components/public-analytics'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const playfair = Playfair_Display({
@@ -19,7 +20,7 @@ const previewImage = {
 
 export const metadata: Metadata = {
   title: {
-    default: 'Hauslash | Premium Lash Lift Studio',
+    default: 'Korean Lash Lift in Stoke-on-Trent | Hauslash',
     template: '%s | Hauslash',
   },
   description:
@@ -33,14 +34,10 @@ export const metadata: Metadata = {
     'beauty studio',
     'eyelash treatment',
   ],
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     title: 'Hauslash | Premium Korean Lash Lift Studio',
     description:
       'Expert Korean lash lifts and lash tinting in Stoke-on-Trent. Book your appointment online.',
-    url: '/',
     siteName: 'Hauslash',
     images: [previewImage],
     locale: 'en_GB',
@@ -72,9 +69,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-GB">
       <body className={`${inter.variable} ${playfair.variable} font-sans antialiased`}>
         {children}
+        <PublicAnalytics />
         <Toaster position="top-center" richColors />
       </body>
     </html>

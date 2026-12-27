@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/cookies" },
   title: 'Cookie Policy',
   description: 'How Hauslash uses cookies, analytics, and similar technologies.',
 }

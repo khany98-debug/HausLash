@@ -46,7 +46,7 @@ export function EditorialHome() {
           </div>
           <div className="max-w-[760px] pt-44 md:pt-24">
             <p className="text-[11px] font-semibold uppercase tracking-[.3em] text-[#e2cbb8]">
-              The Korean lash lift studio
+              Korean lash lifts in Stoke-on-Trent
             </p>
             <h1 className="mt-6 font-serif text-[clamp(3.7rem,8.2vw,8.5rem)] leading-[.88] tracking-[-.06em]">
               The art of
@@ -54,8 +54,7 @@ export function EditorialHome() {
               <em>looking effortless.</em>
             </h1>
             <p className="mt-8 max-w-md text-base leading-7 text-[#eee6dc] md:text-lg">
-              Your natural lashes, beautifully lifted. A considered treatment
-              made for your eyes and your everyday.
+              Your natural lashes, beautifully lifted. A considered Korean lash lift and tint, with studio and mobile appointments.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link

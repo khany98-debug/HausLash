@@ -15,6 +15,7 @@ import {
 import { Button } from '@/components/ui/button'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/aftercare" },
   title: 'Lash lift aftercare',
   description:
     'The Hauslash aftercare guide for keeping your Korean lash lift soft, glossy and comfortable.',
