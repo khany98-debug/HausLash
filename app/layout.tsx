@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   description:
     'Elevate your natural beauty with expert Korean lash lifts and lash tinting. Book your appointment online today.',
   metadataBase: new URL('https://hauslash.co.uk'),
+  verification: { google: 'gfndrN0B5itT96xJ8zZFKNI5yiKUXgzkbGZ478L1Vt4' },
   keywords: [
     'lash lift',
     'Korean lash lift',
